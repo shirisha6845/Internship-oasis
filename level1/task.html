@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temperature Converter</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        text-align: center;
+        padding: 50px;
+        min-height: 100vh;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+    }
+
+    .converter {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px;
+        border-radius: 15px;
+        display: inline-block;
+        box-shadow: 0px 8px 20px rgba(0,0,0,0.3);
+        animation: fadeIn 1s ease forwards;
+    }
+
+    input, select, button {
+        padding: 12px;
+        margin: 10px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 8px;
+    }
+
+    input, select {
+        width: 200px;
+        outline: none;
+    }
+
+    select {
+        font-size: 1rem;
+    }
+
+    button {
+        background: #ff6b6b;
+        color: white;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+        background: #ff4757;
+        transform: scale(1.05);
+    }
+
+    #result {
+        margin-top: 20px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        padding: 15px;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.2);
+        display: inline-block;
+        animation: fadeIn 1s ease forwards;
+    }
+
+    .icon {
+        margin-right: 8px;
+    }
+
+    @keyframes fadeIn {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 500px) {
+        input, select {
+            width: 150px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<h1><i class="fas fa-temperature-half"></i> Temperature Converter</h1>
+
+<div class="converter">
+    <input type="text" id="tempInput" placeholder="Enter temperature">
+    <select id="unitSelect">
+        <option value="C"><i class="fas fa-circle"></i> Celsius (°C)</option>
+        <option value="F"><i class="fas fa-fire"></i> Fahrenheit (°F)</option>
+        <option value="K"><i class="fas fa-thermometer-empty"></i> Kelvin (K)</option>
+    </select>
+    <br>
+    <button onclick="convertTemperature()">Convert</button>
+    <div id="result"></div>
+</div>
+
+<script>
+function convertTemperature() {
+    let temp = document.getElementById("tempInput").value;
+    let unit = document.getElementById("unitSelect").value;
+    let result = "";
+
+    if (isNaN(temp) || temp === "") {
+        document.getElementById("result").innerHTML = "<i class='fas fa-exclamation-triangle'></i> Please enter a valid number.";
+        return;
+    }
+
+    temp = parseFloat(temp);
+
+    if (unit === "C") {
+        let f = (temp * 9/5) + 32;
+        let k = temp + 273.15;
+        result = `<i class="fas fa-circle icon"></i>${temp}°C = <i class="fas fa-fire icon"></i>${f.toFixed(2)}°F | <i class="fas fa-thermometer-empty icon"></i>${k.toFixed(2)}K`;
+    } else if (unit === "F") {
+        let c = (temp - 32) * 5/9;
+        let k = c + 273.15;
+        result = `<i class="fas fa-fire icon"></i>${temp}°F = <i class="fas fa-circle icon"></i>${c.toFixed(2)}°C | <i class="fas fa-thermometer-empty icon"></i>${k.toFixed(2)}K`;
+    } else if (unit === "K") {
+        let c = temp - 273.15;
+        let f = (c * 9/5) + 32;
+        result = `<i class="fas fa-thermometer-empty icon"></i>${temp}K = <i class="fas fa-circle icon"></i>${c.toFixed(2)}°C | <i class="fas fa-fire icon"></i>${f.toFixed(2)}°F`;
+    }
+
+    document.getElementById("result").innerHTML = result;
+}
+</script>
+
+</body>
+</html>

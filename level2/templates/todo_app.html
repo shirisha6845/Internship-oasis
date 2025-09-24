@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic To-Do App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .add-task {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .add-task input {
+            width: 75%;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .add-task button {
+            padding: 10px 15px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .add-task button:hover {
+            background-color: #45a049;
+        }
+
+        .tasks-section {
+            margin-bottom: 20px;
+        }
+
+        .tasks-section h2 {
+            color: #555;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #f4f4f4;
+            padding: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 4px;
+        }
+
+        li.completed {
+            text-decoration: line-through;
+            background: #d9ffd9;
+        }
+
+        .task-info {
+            flex: 1;
+        }
+
+        .task-actions button {
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>To-Do App</h1>
+
+        <div class="add-task">
+            <input type="text" id="taskInput" placeholder="Enter a new task">
+            <button onclick="addTask()">Add Task</button>
+        </div>
+
+        <div class="tasks-section">
+            <h2>Pending Tasks</h2>
+            <ul id="pendingTasks"></ul>
+        </div>
+
+        <div class="tasks-section">
+            <h2>Completed Tasks</h2>
+            <ul id="completedTasks"></ul>
+        </div>
+    </div>
+
+    <script>
+        let pendingTasks = [];
+        let completedTasks = [];
+
+        function addTask() {
+            const taskInput = document.getElementById("taskInput");
+            let taskText = taskInput.value.trim();
+
+            if (taskText === "") {
+                alert("Please enter a task");
+                return;
+            }
+
+            const dateAdded = new Date().toLocaleString();
+
+            const task = {
+                id: Date.now(),
+                text: taskText,
+                dateAdded: dateAdded
+            };
+
+            pendingTasks.push(task);
+            taskInput.value = "";
+            renderTasks();
+        }
+
+        function renderTasks() {
+            const pendingList = document.getElementById("pendingTasks");
+            const completedList = document.getElementById("completedTasks");
+
+            pendingList.innerHTML = "";
+            completedList.innerHTML = "";
+
+            pendingTasks.forEach(task => {
+                const li = document.createElement("li");
+
+                li.innerHTML = `
+                    <div class="task-info">
+                        ${task.text} <small>(Added: ${task.dateAdded})</small>
+                    </div>
+                    <div class="task-actions">
+                        <button onclick="editTask(${task.id})">Edit</button>
+                        <button onclick="deleteTask(${task.id}, false)">Delete</button>
+                        <button onclick="completeTask(${task.id})">Complete</button>
+                    </div>
+                `;
+                pendingList.appendChild(li);
+            });
+
+            completedTasks.forEach(task => {
+                const li = document.createElement("li");
+                li.classList.add("completed");
+
+                li.innerHTML = `
+                    <div class="task-info">
+                        ${task.text} <small>(Added: ${task.dateAdded}, Completed: ${task.dateCompleted})</small>
+                    </div>
+                    <div class="task-actions">
+                        <button onclick="editTask(${task.id}, true)">Edit</button>
+                        <button onclick="deleteTask(${task.id}, true)">Delete</button>
+                    </div>
+                `;
+                completedList.appendChild(li);
+            });
+        }
+
+        function completeTask(id) {
+            const index = pendingTasks.findIndex(task => task.id === id);
+            if (index !== -1) {
+                const task = pendingTasks.splice(index, 1)[0];
+                task.dateCompleted = new Date().toLocaleString();
+                completedTasks.push(task);
+                renderTasks();
+            }
+        }
+
+        function deleteTask(id, isCompleted) {
+            if (isCompleted) {
+                completedTasks = completedTasks.filter(task => task.id !== id);
+            } else {
+                pendingTasks = pendingTasks.filter(task => task.id !== id);
+            }
+            renderTasks();
+        }
+
+        function editTask(id, isCompleted = false) {
+            let tasks = isCompleted ? completedTasks : pendingTasks;
+            const index = tasks.findIndex(task => task.id === id);
+            if (index !== -1) {
+                const newText = prompt("Edit task:", tasks[index].text);
+                if (newText !== null && newText.trim() !== "") {
+                    tasks[index].text = newText.trim();
+                    renderTasks();
+                }
+            }
+        }
+
+        renderTasks();
+    </script>
+</body>
+</html>
+

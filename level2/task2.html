@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tribute to Albert Einstein</title>
+<style>
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        color: #fff;
+        overflow-x: hidden;
+    }
+
+    header {
+        background: rgba(0,0,0,0.6);
+        text-align: center;
+        padding: 50px 20px;
+        animation: fadeInDown 1s ease forwards;
+    }
+
+    header h1 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+        animation: fadeInUp 1.5s ease forwards;
+    }
+
+    header p {
+        font-size: 1.4rem;
+        font-style: italic;
+        animation: fadeInUp 2s ease forwards;
+    }
+
+    nav {
+        background: rgba(0,0,0,0.7);
+        display: flex;
+        justify-content: center;
+        padding: 10px;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 15px;
+        font-weight: bold;
+        transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+        color: #ffdf00;
+    }
+
+    .content {
+        max-width: 1000px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .content img {
+        width: 100%;
+        max-width: 500px;
+        display: block;
+        margin: 20px auto;
+        border-radius: 15px;
+        box-shadow: 0px 8px 20px rgba(0,0,0,0.5);
+        transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .content img:hover {
+        transform: scale(1.05);
+        box-shadow: 0px 12px 25px rgba(0,0,0,0.7);
+    }
+
+    h2 {
+        color: #ffdf00;
+        margin-top: 30px;
+        text-align: center;
+        animation: fadeIn 2s ease forwards;
+    }
+
+    p {
+        line-height: 1.7;
+        margin: 15px 0;
+        text-align: justify;
+        animation: fadeIn 2.5s ease forwards;
+    }
+
+    .quotes {
+        background: rgba(0,0,0,0.5);
+        padding: 20px;
+        margin-top: 30px;
+        border-radius: 10px;
+        animation: fadeIn 3s ease forwards;
+    }
+
+    .quote {
+        font-size: 1.2rem;
+        font-style: italic;
+        margin: 10px 0;
+        text-align: center;
+    }
+
+    footer {
+        background: rgba(0,0,0,0.6);
+        color: white;
+        text-align: center;
+        padding: 15px;
+        margin-top: 20px;
+    }
+
+    @keyframes fadeIn {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+        0% { opacity: 0; transform: translateY(-50px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+        0% { opacity: 0; transform: translateY(50px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+        header h1 { font-size: 2rem; }
+        header p { font-size: 1rem; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Albert Einstein</h1>
+    <p>"Imagination is more important than knowledge."</p>
+</header>
+
+<nav>
+    <a href="#why">Why I Admire</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#quotes">Quotes</a>
+</nav>
+
+<div class="content">
+    <section id="why">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Albert_Einstein_Head.jpg" alt="Albert Einstein">
+        <h2>Why I Admire Him</h2>
+        <p>
+            Albert Einstein is one of the most brilliant minds in history. His contributions to physics revolutionized our understanding of the universe. Beyond his intellect, he was a symbol of curiosity, imagination, and determination. Einstein showed the world that questioning and creativity are key to progress.
+        </p>
+    </section>
+
+    <section id="achievements">
+        <h2>His Achievements</h2>
+        <p>
+            Einstein developed the theory of relativity, which transformed the way we perceive space, time, and energy. His work earned him the Nobel Prize in Physics in 1921 for his explanation of the photoelectric effect, which laid the foundation for quantum theory.
+        </p>
+    </section>
+
+    <section id="quotes">
+        <h2>Quotes to Inspire</h2>
+        <div class="quotes">
+            <div class="quote">"Life is like riding a bicycle. To keep your balance, you must keep moving."</div>
+            <div class="quote">"In the middle of difficulty lies opportunity."</div>
+            <div class="quote">"The important thing is not to stop questioning."</div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    &copy; 2025 Tribute to Albert Einstein | Created with ❤️
+</footer>
+
+</body>
+</html>
